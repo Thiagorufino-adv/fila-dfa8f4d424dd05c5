@@ -79,21 +79,21 @@
   .compacta .doc-body h2{margin:2px 0 6px;}
   .compacta .doc-body p{margin-bottom:5px;}
   .compacta .doc-body .fecho .data{margin-top:8px;}
-  .compacta .doc-body .assin{margin-top:10px;}
+  .compacta .doc-body .assin{margin-top:56px;}
   .doc-body h2{text-align:center;font-size:12pt;font-weight:bold;text-transform:uppercase;
     text-decoration:underline;margin:6px 0 16px;font-family:Arial;}
   .doc-body p{margin-bottom:10px;text-indent:0;}
   .doc-body p.rec{text-indent:1.25cm;}
   .doc-body .cl{font-weight:bold;}
-  .doc-body .assin{text-align:center;margin-top:34px;margin-bottom:0;}
+  .doc-body .assin{text-align:center;margin-top:70px;margin-bottom:0;}
   .doc-body .assin .linha{display:inline-block;border-top:1px solid #000;min-width:330px;padding-top:3px;}
   .doc-body .assin .nome{font-weight:bold;}
   .doc-body .assin .cargo{font-size:10.5pt;}
-  .doc-body .duas{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
+  .doc-body .duas{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:70px;}
   .doc-body .duas .assin{margin-top:0;flex:1;min-width:260px;}
   .doc-body .duas .assin .linha{min-width:240px;}
   .doc-body .data{text-align:center;margin-top:26px;}
-  .doc-body .testemunha{display:flex;align-items:flex-end;gap:10px;margin-top:24px;}
+  .doc-body .testemunha{display:flex;align-items:flex-end;gap:10px;margin-top:40px;}
   .doc-body .testemunha .tnum{flex:0 0 auto;font-weight:bold;}
   .doc-body .testemunha .tlab{flex:0 0 auto;}
   .doc-body .testemunha .tline{flex:1 1 0;border-bottom:1px solid #000;height:1.15em;min-width:60px;}
@@ -127,7 +127,7 @@
 
 <div class="panel">
   <h1>Gerador de Contratos &amp; Procurações</h1>
-  <div class="sub">Rufino &amp; Della Giustina Advocacia · valores conforme o Hub de Propostas de Honorários · os dados ficam somente neste computador · <b>v4.11.5 (16/10/2026)</b> — se esta versão não aparecer, aperte Ctrl+F5</div>
+  <div class="sub">Rufino &amp; Della Giustina Advocacia · valores conforme o Hub de Propostas de Honorários · os dados ficam somente neste computador · <b>v4.11.8 (07/12/2026)</b> — a data da assinatura abre sempre com a data de hoje — se esta versão não aparecer, aperte Ctrl+F5</div>
 
   <div class="box">
     <div class="bt">1 · Tipo de contratação</div>
@@ -337,10 +337,24 @@ const TIPOS = [
     procuracaoFim:"propor e acompanhar ação trabalhista (reclamatória) em face do(s) empregador(es) do(a) Contratante, perante a Justiça do Trabalho"
   },
   {
-    id:"civel", menu:"Cível (indenizações, cobranças, contratos)", tipo:"exito",
+    id:"civel", menu:"Cível (indenizações, cobranças, contratos)", tipo:"exito", semCustoInicial:true,
     resumo:"Êxito (quota litis) · <strong>30%</strong> sobre o proveito econômico obtido · sem custo inicial",
     objeto:"patrocinar ação judicial e/ou medidas extrajudiciais de natureza cível — indenizações, cobranças, responsabilidade civil, questões contratuais e consumeristas e demandas correlatas — em favor do(a) Contratante",
     baseCalculo:"do proveito econômico efetivamente obtido no processo ou na composição extrajudicial",
+    // v4.11.7 (27/10/2026): cláusulas 2ª, 3ª e 6ª próprias do cível — sem "concessão do benefício", INSS, RPV/precatório e JEF
+    clausulaHonorarios:`
+  <p><strong>2.1.</strong> Havendo êxito, com o reconhecimento do direito do(a) Contratante por sentença, acordo judicial ou composição extrajudicial, os honorários contratuais serão de <strong>30% (trinta por cento)</strong> do proveito econômico efetivamente obtido — indenizações, valores cobrados, diferenças, restituições e quaisquer quantias recebidas em razão da causa —, podendo ser retidos no momento do seu recebimento.</p>
+  <p><strong>2.2.</strong> Incidirá o percentual de 30% (trinta por cento) também sobre os valores recebidos por força de tutela provisória ou de qualquer medida liminar, podendo a retenção ocorrer no momento do recebimento.</p>
+  <p><strong>2.3.</strong> Quando o proveito econômico não for expresso em dinheiro (obrigação de fazer ou de não fazer, declaração de inexistência de débito, cancelamento de cobrança ou de restrição), os honorários de 30% (trinta por cento) incidirão sobre o valor do débito ou da obrigação afastada, apurado na forma do art. 292 do Código de Processo Civil.</p>
+  <p><strong>2.4.</strong> <strong>Não havendo êxito, nenhum valor será devido a título de honorários contratuais.</strong></p>
+  <p><strong>2.5.</strong> Em caso de desistência da ação ou da medida extrajudicial já iniciada, por iniciativa do(a) Contratante, ou de revogação do mandato sem culpa do Contratado, serão devidos 50% (cinquenta por cento) dos honorários estimados para o caso, calculados sobre o valor da causa atualizado.</p>`,
+    clausulaPagamento:`
+  <p><span class="cl">CLÁUSULA 3ª — DO PAGAMENTO E DO PROVEITO ECONÔMICO.</span> O pagamento ocorrerá à medida do recebimento dos valores, observando-se:</p>
+  <p><strong>3.1.</strong> Integram o proveito econômico todos os valores recebidos pelo(a) Contratante em razão da causa, por qualquer forma — depósito judicial, alvará, pagamento direto pela parte contrária, acordo ou tutela provisória —, que se somam ao total para apuração dos honorários.</p>
+  <p><strong>3.2.</strong> O processo somente será considerado findo após o efetivo recebimento de todos os valores devidos ao(à) Contratante, inclusive em eventual cumprimento de sentença, incidindo os honorários contratuais sobre tudo o que for recebido até então.</p>
+  <p><strong>3.3.</strong> Honorários de valor certo pactuados para pagamento futuro serão atualizados pelo INPC desde a assinatura deste contrato até o efetivo pagamento.</p>
+  <p><strong>3.4.</strong> Em caso de inadimplemento dos honorários nos prazos pactuados, incidirão multa contratual de 20% (vinte por cento), juros de mora de 1% (um por cento) ao mês e atualização monetária pelo INPC, podendo o valor ser considerado vencido e imediatamente exigível, sem necessidade de notificação prévia.</p>`,
+    clausulaDespesas:`<p><span class="cl">CLÁUSULA 6ª — DAS DESPESAS.</span> Os honorários contratados não compreendem custas e despesas processuais, diligências, fotocópias, nem honorários de outros advogados para acompanhamento de atos fora da Comarca do feito, que correm por conta do(a) Contratante, ressalvada a gratuidade da justiça, se deferida. Nos Juizados Especiais Cíveis, em regra, não há recolhimento de custas em primeiro grau (Lei nº 9.099/1995, art. 54); nas demais hipóteses, e em eventual recurso, as custas e despesas serão informadas previamente.</p>`,
     procuracaoFim:"propor e acompanhar ação judicial e medidas extrajudiciais de natureza cível em favor do(a) Contratante"
   },
   {
@@ -384,7 +398,10 @@ const TIPOS_REMOVIDOS_v48=[ // perícia/parecer — retirados do menu em 17/07/2
 const $ = id => document.getElementById(id);
 const sel = $("tipo");
 TIPOS.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.menu;sel.appendChild(o);});
-$("data").value = new Date().toISOString().slice(0,10);
+// v4.11.8 (07/12/2026): a data abre sempre com o dia de hoje no fuso do computador (toISOString usava UTC e dava o dia seguinte depois das 21h)
+// e não volta mais do último preenchimento salvo no navegador (contratos de novembro e dezembro saíram com "26 de outubro de 2026")
+function hojeLocal(){const h=new Date();return h.getFullYear()+"-"+String(h.getMonth()+1).padStart(2,"0")+"-"+String(h.getDate()).padStart(2,"0");}
+$("data").value = hojeLocal();
 
 const CAMPOS = ["nome","cpf","rg","nacionalidade","estadocivil","profissao","telefone","email","endereco","bairro","cidade","cep","data",
   "repCondicao","repNascimento","repNome","repVinculo","repCpf","repRg","repNacionalidade","repEstadoCivil","repProfissao","repTelefone","repEmail","repEndereco","repBairro","repCidade","repCep"];
@@ -499,7 +516,7 @@ function blocoAssinaturaContrato(d){
     ${e.socios.map(s=>`<div class="assin"><span class="linha"><span class="nome">${s.nome}</span><br><span class="cargo">OAB/SC ${s.oab} — Contratado</span></span></div>`).join("")}
   </div>
   ${assinaturaCliente(d,"Contratante")}
-  <p style="margin-top:28px"><strong>Testemunhas:</strong></p>
+  <p style="margin-top:44px"><strong>Testemunhas:</strong></p>
   <div class="testemunha"><span class="tnum">1.</span><span class="tline"></span><span class="tlab">Nome/CPF:</span><span class="tline"></span></div>
   <div class="testemunha"><span class="tnum">2.</span><span class="tline"></span><span class="tlab">Nome/CPF:</span><span class="tline"></span></div>`;
 }
@@ -546,7 +563,7 @@ function contratoExito(d){
 
   <p><span class="cl">CLÁUSULA 5ª — DOS DEVERES DO CONTRATANTE.</span> O(a) Contratante declara ter sido orientado(a) sobre os riscos do processo e se obriga a fornecer, em prazo hábil, todos os documentos e informações necessários, mantendo seus dados de contato sempre atualizados junto ao escritório. As solicitações poderão ser feitas por telefone, e-mail, WhatsApp ou qualquer outro meio de contato.</p>
 
-  <p><span class="cl">CLÁUSULA 6ª — DAS DESPESAS.</span> Os honorários contratados não compreendem custas e despesas processuais, diligências, fotocópias, nem honorários de outros advogados para acompanhamento de atos fora da Comarca do feito, que correm por conta do(a) Contratante. Nos Juizados Especiais Federais, em regra, não há recolhimento de custas em primeiro grau, e eventuais despesas serão informadas previamente.</p>
+  ${t.clausulaDespesas || `<p><span class="cl">CLÁUSULA 6ª — DAS DESPESAS.</span> Os honorários contratados não compreendem custas e despesas processuais, diligências, fotocópias, nem honorários de outros advogados para acompanhamento de atos fora da Comarca do feito, que correm por conta do(a) Contratante. Nos Juizados Especiais Federais, em regra, não há recolhimento de custas em primeiro grau, e eventuais despesas serão informadas previamente.</p>`}
 
   <p><span class="cl">CLÁUSULA 7ª — DOS SERVIÇOS FORA DA COMARCA.</span> Se a causa exigir serviços fora da Comarca sede, fica ressalvado ao Contratado o direito de executá-los pessoalmente ou por substabelecimento, arcando o(a) Contratante com os respectivos encargos e despesas de viagem.</p>
 
@@ -683,7 +700,7 @@ function load(){
     if(!s)return;
     sel.value=s.tipo||0; $("modalidade").value=s.mod||"presencial";
     if(s.q)$("quadro").value=s.q;
-    CAMPOS.forEach(c=>{if(s.c[c]!==undefined&&s.c[c]!=="")$(c).value=s.c[c];});
+    CAMPOS.forEach(c=>{if(c==="data")return;if(s.c[c]!==undefined&&s.c[c]!=="")$(c).value=s.c[c];});
     CHECKS.forEach(c=>{if(s.k[c]!==undefined)$(c).checked=s.k[c];});
   }catch(e){}
 }
@@ -1203,7 +1220,7 @@ $("btnLimpar").addEventListener("click",()=>{
   $("nacionalidade").value="brasileiro(a)";
   $("repCondicao").value="assistido"; $("repVinculo").value="sua genitora"; $("repNacionalidade").value="brasileiro(a)";
   $("repOn").checked=false; toggleRep();
-  $("data").value=new Date().toISOString().slice(0,10);
+  $("data").value=hojeLocal();
   localStorage.removeItem("geradorRDG");
   render();
 });
@@ -1215,13 +1232,13 @@ $("btnWord").addEventListener("click",()=>{
   if(!docs.length){alert("Nenhum documento selecionado.");return;}
   const CSSW=`body{font-family:Arial;font-size:12pt;text-align:justify;line-height:1.5}
     h2{text-align:center;font-size:12pt;text-transform:uppercase;text-decoration:underline}
-    .assin{text-align:center;margin-top:40px}.linha{border-top:1px solid #000}
+    .assin{text-align:center;margin-top:70px}.linha{border-top:1px solid #000}
     .data{text-align:center;margin-top:26px}.duas{text-align:center}`;
   docs.forEach((doc,i)=>{
     const tmp=document.createElement("div");tmp.innerHTML=doc.html;
     const corpo=[...tmp.querySelectorAll(".doc-body")].map(b=>b.innerHTML).join("")
       .replace(/<div class="testemunha">\s*<span class="tnum">\s*(\d+\.)\s*<\/span>.*?<\/div>/g,
-        '<p style="margin-top:16px">$1 ______________________________________ Nome/CPF: ____________________</p>');
+        '<p style="margin-top:30px">$1 ______________________________________ Nome/CPF: ____________________</p>');
     const html=`<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>${CSSW}</style></head><body>${corpo}</body></html>`;
     const blob=new Blob(["﻿"+html],{type:"application/msword"});
     const a=document.createElement("a");
