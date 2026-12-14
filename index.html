@@ -103,6 +103,48 @@
 
   @media(max-width:640px){.doc-body{padding:14px 22px 22px;}}
 
+  /* ============ TERMO ANTIFRAUDE COM PALAVRA SECRETA (v4.11.9) ============ */
+  .termo .doc-body{font-size:10.5pt;line-height:1.42;text-align:left;color:#1d1d1f;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .termo .doc-body h2.tit{text-align:left;text-transform:none;text-decoration:none;font-size:17pt;color:#17202e;margin:0 0 2px;line-height:1.2;}
+  .termo .doc-body p{margin-bottom:6px;}
+  .termo .sobre{color:#5e3526;font-weight:bold;letter-spacing:.6px;font-size:9.5pt;text-transform:uppercase;}
+  .termo table.campos{width:100%;border-collapse:collapse;margin:8px 0 10px;}
+  .termo table.campos td{padding:5px 4px 2px;vertical-align:bottom;}
+  .termo table.campos td.r{color:#5e3526;font-weight:bold;width:1%;white-space:nowrap;padding-right:12px;}
+  .termo table.campos td.v{border-bottom:1px solid #555;}
+  .termo .vazio{color:#777;font-style:italic;}
+  .termo .doc-body p.sec{background:#17202e;color:#fff;font-weight:bold;font-size:11.5pt;border-left:5px solid #a8855a;
+    padding:5px 12px;margin:10px 0 8px;break-after:avoid;page-break-after:avoid;}
+  .termo .sec span{color:#c9a577;margin-right:8px;}
+  .termo .caixa{border-left:4px solid #9b2c23;background:#fbecea;border-radius:6px;padding:8px 14px 2px;margin:6px 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .termo .caixa.creme{border-left-color:#a8855a;background:#f7f0e9;}
+  .termo .forte{color:#9b2c23;font-weight:bold;}
+  .termo .doc-body p.num{position:relative;padding-left:34px;min-height:23px;break-inside:avoid;page-break-inside:avoid;}
+  .termo .bola{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#17202e;color:#fff;
+    font-size:9.5pt;font-weight:bold;text-align:center;line-height:22px;}
+  .termo .doc-body p.marc{position:relative;padding-left:24px;margin-bottom:4px;}
+  .termo .marc .m{position:absolute;left:2px;top:0;font-weight:bold;color:#2f6b4f;}
+  .termo .marc.nao .m{color:#9b2c23;}
+  .termo table.canais{width:100%;border-collapse:collapse;margin-bottom:8px;}
+  .termo table.canais td{border-bottom:1px solid #ddd;padding:6px 8px;vertical-align:top;}
+  .termo table.canais td:first-child{color:#5e3526;font-weight:bold;width:27%;}
+  .termo .passo{border:1px solid #dccbb5;border-radius:8px;padding:8px 12px 2px;margin-bottom:7px;break-inside:avoid;page-break-inside:avoid;}
+  .termo .passo .bola{background:#a8855a;}
+  .termo .passo.alerta{border-color:#9b2c23;background:#fbecea;}
+  .termo .passo.alerta .bola{background:#9b2c23;}
+  .termo .registro{border:2px dashed #5e3526;border-radius:8px;padding:9px 14px 3px;margin:10px 0;break-inside:avoid;page-break-inside:avoid;}
+  .termo .registro .rt{color:#5e3526;font-weight:bold;letter-spacing:.5px;}
+  .termo .registro .rx{color:#555;font-style:italic;}
+  .termo .doc-body .data{text-align:left;margin-top:14px;}
+  .termo .doc-body .assin{margin-top:46px;font-size:10pt;}
+  .termo .doc-body .duas{margin-top:46px;}
+  .termo .doc-body .duas .assin{margin-top:0;min-width:220px;}
+  .termo .doc-body .assin .linha,.termo .doc-body .duas .assin .linha{min-width:220px;}
+  .termo .doc-body p.duvida{display:table;border-collapse:separate;margin:18px auto 8px;background:#17202e;color:#fff;font-weight:bold;border-radius:30px;padding:8px 24px;}
+  .termo .doc-body p.firma{text-align:center;font-size:9.5pt;color:#444;margin-bottom:2px;}
+  .termo .quebra{break-before:page;page-break-before:always;}
+
   /* ============ IMPRESSÃO ============ */
   /* cabeçalho/rodapé repetidos por página via <thead>/<tfoot> da tabela .ptab */
   @page{size:letter;margin:0.8cm 1.7cm 0.6cm 2.2cm;}
@@ -127,7 +169,7 @@
 
 <div class="panel">
   <h1>Gerador de Contratos &amp; Procurações</h1>
-  <div class="sub">Rufino &amp; Della Giustina Advocacia · valores conforme o Hub de Propostas de Honorários · os dados ficam somente neste computador · <b>v4.11.8 (07/12/2026)</b> — a data da assinatura abre sempre com a data de hoje — se esta versão não aparecer, aperte Ctrl+F5</div>
+  <div class="sub">Rufino &amp; Della Giustina Advocacia · valores conforme o Hub de Propostas de Honorários · os dados ficam somente neste computador · <b>v4.11.9 (14/12/2026)</b> — termo antifraude com palavra secreta · a data da assinatura abre sempre com a data de hoje — se esta versão não aparecer, aperte Ctrl+F5</div>
 
   <div class="box">
     <div class="bt">1 · Tipo de contratação</div>
@@ -652,19 +694,83 @@ function procuracao(d){
   ${assinaturaCliente(d,"Outorgante")}</div>`;
 }
 
-/* ---------- TERMO DE CIÊNCIA ANTIFRAUDE ---------- */
+/* ---------- TERMO DE CIÊNCIA ANTIFRAUDE COM PALAVRA SECRETA ---------- */
+// v4.11.9 (14/12/2026): modelo novo entregue pelo Thiago (Termo_Antifraude_Palavra_Secreta.pdf). A palavra secreta NUNCA é escrita no termo.
 function termoCiencia(d){
-  const e=ESCRITORIO;
+  const e=ESCRITORIO, fixo="(48) 3632-3328", wa="(48) 99639-7952";
+  const nome=esc(d.nome).toUpperCase()||"[NOME DO CLIENTE]", cpf=esc(d.cpf)||"[CPF]";
+  const rep=d.rep?(esc(d.repNome).toUpperCase()||"[NOME DO REPRESENTANTE LEGAL]"):"";
+  const local=esc(d.cidade&&d.cidade.includes("/")?d.cidade:"Tubarão/SC");
+  const sec=(n,t,cls)=>`<p class="sec${cls?" "+cls:""}"><span>${n}</span>${t}</p>`;
+  const num=(n,t)=>`<p class="num"><span class="bola">${n}</span> ${t}</p>`;
+  const sim=t=>`<p class="marc"><span class="m">✓</span> ${t}</p>`;
+  const nao=t=>`<p class="marc nao"><span class="m">✕</span> ${t}</p>`;
+  const assinatura=(n,sub)=>`<div class="assin"><span class="linha"><span class="nome">${n}</span><br><span class="cargo">${sub}</span></span></div>`;
+  const assinaturas=d.rep
+    ? `<div class="duas">${assinatura(nome,"Cliente — CPF "+cpf)}${assinatura(rep,"Representante legal"+(d.repCpf?" — CPF "+esc(d.repCpf):""))}</div>`
+    : assinatura(nome,"Cliente — CPF "+cpf);
   return `
-  <h2>Termo de Ciência e Isenção de Responsabilidade</h2>
-  <p>Eu, ${qualificacao(d,true)}, declaro para os devidos fins que tomei ciência das seguintes informações:</p>
-  <p><strong>1. Proibição de pagamentos:</strong> o escritório Rufino &amp; Della Giustina e seus advogados <strong>nunca</strong> entram em contato solicitando depósitos ou pagamentos de custas para a liberação de alvarás ou precatórios.</p>
-  <p><strong>2. Alerta sobre golpes:</strong> golpistas têm utilizado a imagem e o nome dos Drs. Jian Della Giustina e Thiago Goulart Rufino para aplicar golpes via WhatsApp.</p>
-  <p><strong>3. Contatos oficiais:</strong> o escritório e seus advogados só entram em contato pelos canais oficiais: telefone fixo/WhatsApp <strong>48 3632-3328</strong> ou e-mail <strong>${e.email}</strong>.</p>
-  <p><strong>4. Procedimento em caso de contato suspeito:</strong> ao receber qualquer contato sobre precatórios, ações, custas ou pagamentos, devo desconfiar, não fornecer informações ou dados pessoais e não realizar pagamentos, entrando em contato imediatamente com o escritório pelos telefones 48 3632-3328, 99978-7869 ou 99949-6287.</p>
-  <p>Declaro estar ciente das implicações e responsabilidades decorrentes dessas informações, isentando o escritório Rufino &amp; Della Giustina e seus advogados de responsabilidade em caso de golpes praticados por terceiros que utilizem a imagem ou o nome do escritório ou de seus advogados por meios diversos dos canais oficiais indicados no item 3.</p>
-  <div class="fecho"><p class="data">${esc(d.cidade&&d.cidade.includes("/")?d.cidade:"Tubarão/SC")}, ${extenso(d.data)}.</p>
-  ${assinaturaCliente(d,"Declarante")}</div>`;
+  <h2 class="tit">Termo de ciência antifraude com palavra secreta</h2>
+  <p class="sobre">Proteção contra o golpe do falso advogado</p>
+  <table class="campos">
+    <tr><td class="r">Cliente</td><td class="v" colspan="3">${nome}</td></tr>
+    <tr><td class="r">CPF</td><td class="v">${cpf}</td><td class="r">Telefone</td><td class="v">${esc(d.telefone)||"&nbsp;"}</td></tr>
+    <tr><td class="r">Representante legal</td><td class="v" colspan="3">${d.rep?rep+(d.repCpf?" — CPF "+esc(d.repCpf):""):'<span class="vazio">(se houver)</span>'}</td></tr>
+  </table>
+
+  ${sec(1,"Por que este termo existe")}
+  <p>Golpistas têm usado o nome e a foto dos advogados <strong>Thiago Goulart Rufino</strong> e <strong>Jian Della Giustina</strong> para pedir dinheiro a clientes pelo WhatsApp. Eles podem saber o número do processo, o nome do juiz e até o valor a receber, porque muitas informações do processo são públicas. A mensagem costuma dizer que é preciso pagar uma "taxa", "custas" ou "imposto" para liberar o alvará, a RPV, o precatório ou os atrasados.</p>
+  <div class="caixa"><p><span class="forte">Isso é sempre golpe.</span> O escritório nunca pede depósito, Pix ou boleto para liberar valores. Os honorários só são cobrados nos termos do contrato, e sempre com a palavra secreta.</p></div>
+
+  ${sec(2,"Como funciona a palavra secreta")}
+  ${num(1,`<strong>Você escolhe uma palavra secreta</strong> e a registra uma única vez, <strong>ligando você mesmo</strong> para o telefone fixo ${fixo}. A palavra não é escrita neste termo.`)}
+  ${num(2,`<strong>O escritório guarda a palavra</strong> só na pasta do seu caso, fora do WhatsApp, com acesso restrito à equipe que cuida dele.`)}
+  ${num(3,`Sempre que o escritório falar com você sobre <strong>dinheiro</strong> (honorários, valores a receber, alvará, RPV, precatório ou dados bancários), quem fala pelo escritório <strong>diz a palavra secreta primeiro</strong>.`)}
+  ${num(4,`<strong>Não disse a palavra certa? Não é o escritório.</strong> Não pague, não mande documentos nem dados, e ligue para o telefone fixo ${fixo}.`)}
+  <div class="caixa"><p><span class="forte">Você nunca diz a palavra: você confere.</span> Fora a ligação que você mesmo faz para registrá-la, o escritório nunca vai pedir que você fale ou escreva a sua palavra secreta. Quem pede a palavra é golpista.</p></div>
+
+  ${sec(3,"Como escolher a palavra")}
+  ${sim(`Escolha uma palavra fácil de lembrar, ou duas palavras juntas, como <strong>"goiaba azul"</strong>.`)}
+  ${sim(`Não use o seu nome, apelido, data de nascimento, CPF, endereço, nem o nome de parente ou de animal de estimação.`)}
+  ${sim(`Não conte a palavra a ninguém e não publique em rede social.`)}
+  ${sim(`Esqueceu a palavra ou acha que alguém descobriu? Ligue para o escritório e combine uma nova.`)}
+
+  ${sec(4,"O que o escritório nunca faz","quebra")}
+  <div class="caixa">
+  ${nao(`Nunca pede depósito, Pix, boleto ou "taxa" para liberar alvará, RPV, precatório ou atrasados.`)}
+  ${nao(`Nunca pede senha do gov.br, senha de banco ou código que chegou por SMS.`)}
+  ${nao(`Nunca pede que você instale aplicativo, faça "transferência de teste" ou mostre a tela do celular.`)}
+  ${nao(`Nunca pede pagamento para outra chave ou conta. Os pagamentos ao escritório são feitos só por Pix na <strong>chave CNPJ ${e.cnpj}</strong>, em nome de Rufino &amp; Della Giustina.`)}
+  ${nao(`Nunca fala de dinheiro sem dizer a palavra secreta.`)}
+  </div>
+
+  ${sec(5,"Canais oficiais do escritório")}
+  <table class="canais">
+    <tr><td>Telefone fixo e WhatsApp</td><td><strong>${fixo}</strong>: use este número para confirmar qualquer contato suspeito</td></tr>
+    <tr><td>WhatsApp de atendimento</td><td>${wa}</td></tr>
+    <tr><td>E-mail</td><td>${e.email}</td></tr>
+    <tr><td>Endereço</td><td>Rodovia SC-370, nº 4777, Bairro São Martinho, Tubarão/SC</td></tr>
+  </table>
+  <div class="caixa creme"><p><strong>Atenção:</strong> golpistas conseguem copiar a foto e o nome do escritório e até usar números parecidos. Mesmo que a mensagem pareça vir de um número oficial, <strong>sem a palavra secreta, não pague</strong>.</p></div>
+
+  ${sec(6,"Recebeu um contato suspeito?")}
+  <div class="passo">${num(1,`<strong>Não pague e não responda</strong> com dados ou documentos. Tire print da conversa e do número.`)}</div>
+  <div class="passo">${num(2,`<strong>Ligue para ${fixo}</strong> e conte o que aconteceu. O escritório confirma se o contato é verdadeiro.`)}</div>
+  <div class="passo alerta">${num(3,`<strong>Já pagou?</strong> Ligue para o seu banco o quanto antes e peça a devolução pelo MED do Pix (Mecanismo Especial de Devolução). Depois, registre um boletim de ocorrência e avise o escritório.`)}</div>
+
+  ${sec(7,"Declaração e palavra secreta","quebra")}
+  <p style="text-align:justify">Declaro que li este termo, que escolhi uma palavra secreta e que vou registrá-la ligando para o telefone fixo ${fixo}, e que estou ciente de que: (1) o escritório Rufino &amp; Della Giustina e seus advogados nunca pedem depósito ou pagamento de custas para liberar alvarás, RPV, precatórios ou atrasados; (2) todo contato sobre valores ou pagamentos sem a palavra secreta não é do escritório; e (3) devo confirmar pelo telefone ${fixo} antes de qualquer pagamento. Isento o escritório e seus advogados de responsabilidade por golpes praticados por terceiros que usem o nome ou a imagem do escritório ou de seus advogados, quando o pagamento ou a entrega de dados ocorrer sem a confirmação da palavra secreta ou fora dos canais oficiais indicados no item 5.</p>
+  <div class="registro">
+    <p class="rt">COMO REGISTRAR A PALAVRA SECRETA</p>
+    <p class="rx">Ligue você mesmo para o telefone fixo <strong>${fixo}</strong>, a partir do telefone que você informou ao escritório, e diga a palavra para a equipe. <strong>Não escreva a palavra neste papel e não a mande por WhatsApp.</strong></p>
+  </div>
+  <div class="fecho">
+  <p class="data">${local}, ${extenso(d.data)}.</p>
+  ${assinaturas}
+  <p class="duvida">Na dúvida, ligue antes de pagar: ${fixo}</p>
+  <p class="firma"><strong>Rufino &amp; Della Giustina Advocacia e Assessoria Jurídica</strong> — OAB/SC ${e.oabSociedade}</p>
+  <p class="firma">${e.socios.map(x=>x.nome.toLowerCase().replace(/(^|\s)(?!della\s)([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace("della","Della")+" — OAB/SC "+x.oab).join(" · ")}</p>
+  </div>`;
 }
 
 /* ---------- RENDER ---------- */
@@ -673,7 +779,7 @@ function docsSelecionados(d){
   const l=[];
   if($("gContrato").checked) l.push({arquivo:"Contrato-Honorarios",html:pagina(d.t.tipo==="exito" ? contratoExito(d) : contratoFixo(d))});
   if($("gProcuracao").checked) l.push({arquivo:"Procuracao",html:pagina(procuracao(d),"compacta")});
-  if($("gTermo").checked) l.push({arquivo:"Termo-Antifraude",html:pagina(termoCiencia(d))});
+  if($("gTermo").checked) l.push({arquivo:"Termo-Antifraude",html:pagina(termoCiencia(d),"termo")});
   return l;
 }
 function render(){
