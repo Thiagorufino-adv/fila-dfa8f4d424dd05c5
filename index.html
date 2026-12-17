@@ -169,7 +169,7 @@
 
 <div class="panel">
   <h1>Gerador de Contratos &amp; Procurações</h1>
-  <div class="sub">Rufino &amp; Della Giustina Advocacia · valores conforme o Hub de Propostas de Honorários · os dados ficam somente neste computador · <b>v4.11.9 (14/12/2026)</b> — termo antifraude com palavra secreta · a data da assinatura abre sempre com a data de hoje — se esta versão não aparecer, aperte Ctrl+F5</div>
+  <div class="sub">Rufino &amp; Della Giustina Advocacia · valores conforme o Hub de Propostas de Honorários · os dados ficam somente neste computador · <b>v4.11.10 (17/12/2026)</b> — entrada do contrato de família pelo salário mínimo vigente (R$ 3.486,00 a partir de 01/01/2027) · a data da assinatura abre sempre com a data de hoje — se esta versão não aparecer, aperte Ctrl+F5</div>
 
   <div class="box">
     <div class="bt">1 · Tipo de contratação</div>
@@ -294,9 +294,26 @@ const ESCRITORIO = {
 /* FAMÍLIA — entrada equivalente a 2 salários mínimos vigentes na data da assinatura,
    SEMPRE expressa em reais (sem indexação): a CF (art. 7º, IV) veda o uso do salário
    mínimo como indexador, então o contrato NÃO cita "salários mínimos" — só o valor em moeda.
-   ATUALIZAR TODO JANEIRO: mínimo 2026 = R$ 1.621,00 (Decreto nº 12.797/2025) → 2× = R$ 3.242,00 */
-const ENTRADA_FAMILIA="R$ 3.242,00";
-const ENTRADA_FAMILIA_EXTENSO="R$ 3.242,00 (três mil, duzentos e quarenta e dois reais)";
+   ATUALIZAR TODO JANEIRO: acrescentar a linha do ano novo em SALARIO_MINIMO_VIGENTE e o extenso em
+   ENTRADA_FAMILIA_POR_EXTENSO. O valor usado é o do mínimo vigente na data de HOJE (vira sozinho em 01/01). */
+const SALARIO_MINIMO_VIGENTE=[ // [vigente desde, mínimo em reais, norma]
+  ["2026-01-01",1621,"Decreto nº 12.797/2025"],
+  ["2027-01-01",1743,"confirmado pelo MPO em 11/12/2026 (INPC 4,89% + 2,5% real = R$ 1.742,77); conferir o decreto quando sair no DOU"]
+];
+const ENTRADA_FAMILIA_POR_EXTENSO={ // 2× o mínimo, por extenso
+  3242:"três mil, duzentos e quarenta e dois reais",
+  3486:"três mil, quatrocentos e oitenta e seis reais"
+};
+function entradaFamiliaPara(iso){
+  let v=SALARIO_MINIMO_VIGENTE[0];
+  SALARIO_MINIMO_VIGENTE.forEach(x=>{if(iso>=x[0])v=x;});
+  const n=v[1]*2, ext=ENTRADA_FAMILIA_POR_EXTENSO[n];
+  if(!ext)throw new Error("Falta o extenso de R$ "+n+" em ENTRADA_FAMILIA_POR_EXTENSO");
+  const valor="R$ "+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+",00";
+  return {valor:valor, extenso:valor+" ("+ext+")"};
+}
+const ENTRADA_FAMILIA=entradaFamiliaPara(hojeLocal()).valor;
+const ENTRADA_FAMILIA_EXTENSO=entradaFamiliaPara(hojeLocal()).extenso;
 
 const TIPOS = [
   {
